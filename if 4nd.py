@@ -279,24 +279,360 @@
 #     print("⚠️ 범위 밖 입력")
 
 
-hour = int(input("시간: (0-23): "))
-helmet = input("헬멧? (y/n): ")
-risk = int(input("위험점수: "))
+# hour = int(input("시간: (0-23): "))
+# helmet = input("헬멧? (y/n): ")
+# risk = int(input("위험점수: "))
 
-if 9 <= hour < 18:
-    factor = 1.0
-elif 18 <= hour < 22:
-    factor = 1.2
-else:
-    factor = 1.5
+# if 9 <= hour < 18:
+#     factor = 1.0
+# elif 18 <= hour < 22:
+#     factor = 1.2
+# else:
+#     factor = 1.5
 
-adjusted = risk * factor
+# adjusted = risk * factor
 
-if not helmet:
-    print("거부: 헬멧 미착용")
-elif adjusted >= 80:
-    print(f"거부: 보정 점수 {adjusted:.1f}")
-elif adjusted >= 60:
-    print(f"조건부 허가: 감독자 동행 {adjusted:.1f}")
-else:
-    print(f"허가: 들어오세요. {adjusted:.1f}")
+# if not helmet:
+#     print("거부: 헬멧 미착용")
+# elif adjusted >= 80:
+#     print(f"거부: 보정 점수 {adjusted:.1f}")
+# elif adjusted >= 60:
+#     print(f"조건부 허가: 감독자 동행 {adjusted:.1f}")
+# else:
+#     print(f"허가: 들어오세요. {adjusted:.1f}")
+
+
+# 12/ 03 반복문 실습 : 같은 코드 n번 실행하는 반복문 for(대부분), while 구구단 만들기
+
+# workers = ["김안전", "이작업", "박관리"]
+
+#for worker(변수) in workers(컬렉션):
+#    print(f"{worker} 점검 중 ...") - 김안전 점검 중..., 이작업 점검 중..., 박관리 점검 중...
+
+# for ch(변수) in "CAM01":
+#     print(ch) - C, A, M, 0, 1 차례로 출력됨
+
+# range(시작, 끝, 증가값) range(5) - 0, 1, 2, 3, 4 출력됨 = list(range(0,5,1))
+
+# for i in range(3):
+#     print(f"{i}번째") - 0번째, 1번째, 2번째 출력됨
+
+# for a in range(0,5,2):
+#     print(a) - 0, 2, 4 출력됨
+
+# list - 숫자만 나오는 range [] 만들어줌. list(range(처음,끝,증가값))
+# print(list(range(0,30,3))) - [0, 3, 6, 9, 12, 15, 18, 21, 24, 27] 출력됨
+
+
+# workers = ["김안전", "이작업", "박관리"]
+
+# for a in workers:
+#     print(f"{a} 점검 중 ...")
+
+
+# for B in range(1,4):
+#     print(f"작업자 {B}번 입장")
+
+# for i in "CAM07":
+#      print(i)
+
+# for i in "박태준":
+    #  print(i)
+
+# workers = ["김안전", "이작업", "박관리", "정안전"]
+# scores = [78, 65, 92, 45]
+
+# # (1) 명단을 하나씩 순회
+# for worker in workers:
+#     print(f"{worker} 점검 중...")
+
+# # (2) 번호(i)로 두 명단을 함께 : 같은 번호 = 같은 사람
+# for i in range(len(workers)):
+#     print(f"{workers[i]}: {scores[i]}점")
+
+# # (3) range로 N명 시뮬레이션
+# for n in range(1,4):
+#     print(f"작업자 {n}번 입장")
+
+# # (4) 문자열 순회 : 카메라 ID를 한 글자씩
+# for ch in "CAM07":
+#     print(ch, end=" ") - end=" " "박태준"이었다면 박 태 준 sep = "*" 박*태*준*
+
+
+# count = 0
+# while count < 5: - while 조건(참이면 계속 나옴)
+#     print(f"카운터: {count}") 
+#     count += 1 - <핵심> 조건 변수 갱신 필수!!!!
+
+# score = -1 
+# while score < 0 or score > 100:
+#     score = int(input("점수: "))
+# print(f"점수: {score}")
+
+# print("구구단 만들기")
+# for i in range(2,10):
+#     print(f"{i}단")
+#     for j in range(1,10):
+#         print(f"{i} * {j} = {i*j}")
+#     print("-"*10)
+
+
+# count = 0
+# while count < 5:
+#     print(f"알림 #{count + 1}")
+#     count += 1
+
+# # (2) 조건을 만족할 때까지 : 누적 100 이상이 될 때까지 25씩
+# total = 0
+# while total < 100:
+#     total += 25
+#     print(f"누적 {total}")
+
+# # (3) 카운트다운
+# sec = 3
+# while sec >= 0:
+#     print(f"대피 {sec}초 전")
+#     sec -= 1
+# print("대피 시작")
+
+#while True 무한 루프 : 영원히 반복하는 무한 루프를 만들고 브레이크로 종료
+
+# exit_cmds = ["q", "quit", "종료"]
+# total = 0
+
+# while True:
+#     cmd = input("위험 점수 입력 (q로 종료): ").strip().lower()
+#     if cmd in exit_cmds:
+#         print("종료")
+#         break
+#     elif not cmd:              # 빈 입력은 무시하고 다시 묻기
+#         continue                # 다시 진행
+#     total += int(cmd)
+#     print(f"입력 {cmd}점, 누적 {total}점")
+
+# print(f"최종 누적 {total}점")
+
+# break - 반복문 즉시 종료, continue - 현재 반복만
+
+# for a in [1, 2, 3, 4, 5]:
+#     if a > 4:
+#         break
+#     print(a)
+
+# for b in [1, 2, 3, 4, 5]:
+#     if b % 2 == 0: # 짝수일 때 건너뛰기
+#         continue
+#     print(b)
+
+
+# events = ["정상 09:00", "정상 09:15", "치명적 위험 09:30", "정상 09:45"]
+
+# # (1) 이벤트 검사 + break
+# for event in events:
+#     print(f"검사: {event}")
+#     if "치명적" in event:
+#         print("🚨 즉시 중단 - 관제실 호출")
+#         break
+
+# # (2) 임계값을 넘는 첫 점수에서 멈추기
+# scores = [30, 45, 82, 50, 95]
+# for s in scores:
+#     if s >= 80:
+#         print(f"첫 위험 점수 {s} 발견")
+#         break
+#     print(f"{s}점 정상")
+
+# logs = ["09:00 정상", "", "09:15 위험", "   ", "09:30 정상"]
+
+# # (1) 빈 줄 건너뛰기
+# for log in logs:
+#     if not log.strip():
+#         continue              # 빈 줄이면 아래를 건너뛰고 다음 줄로
+#     print(f"처리: {log}")
+
+# # (2) 주석 줄(#으로 시작) 건너뛰기
+# config_lines = ["# 카메라 설정", "CAM01=ON", "# 끈 카메라", "CAM02=OFF"]
+# for line in config_lines:
+#     if line[0] == "#":
+#         continue
+#     print(f"설정: {line}")
+
+# # (3) 무효 점수(0~100 밖) 건너뛰기
+# scores = [78, -1, 92, 150, 45]
+# for s in scores:
+#     if not (0 <= s <= 100):
+#         continue
+#     print(f"유효 점수 {s}")
+
+# 12/3 오전 - for, while, while Ture, break, continue
+
+#중첩 반복문
+
+# cameras = ["CAM01", "CAM02", "CAM03"]
+# workers = ["김안전", "이작업"]
+
+# for cam in cameras:
+#     for worker in workers:
+#     print(f"{cam} - {worker}")
+
+# for dan in range(1,10):
+#     for i in range(1,10):
+#         print(f"{dan} * {i} = {dan*i}")
+#     print("-"*10) - 이건 멋을 위해 나옴
+
+
+# cameras = ["CAM01", "CAM02", "CAM03"]
+# workers = ["김안전", "이작업", "박관리", "정안전"]
+
+# # (1) 카메라 × 작업자 매트릭스
+# total = 0
+# for cam in cameras:
+#     print(f"[{cam}]")
+#     for w in workers:
+#         total += 1
+#         print(f"  → {w}")
+# print(f"총 {total}건 ({len(cameras)} × {len(workers)})")
+
+# # (2) 시간대 × 카메라 점검표 - f"{}" 소수, d(정수) 만들어줌
+# for hour in range(9, 12):
+#     line = f"{hour:02d}시 |"
+#     for cam in cameras:
+#         line += f" {cam} ✓"
+#     print(line) 
+
+# 12/3 오전 - for, while, while Ture, break, continue
+
+#중첩 반복문
+
+#cameras = ["CAM01", "CAM02", "CAM03"]
+#workers = ["김안전", "이작업"]
+
+#반복문 안의 조건문 for +if 
+
+# scores = [30, 40, 50 ,60 ,70]
+# total = 0 - 총합계
+# count = 0 - 60점 이상 학생 수
+# for s in scores:
+#     total += s
+#     if s >= 60:
+#         count += 1
+# print(f"60점 이상: {count}명")
+# print(f"평균: {total/len(scores):.1f}")
+
+#enumerate 인덱스[0,1,2]와 값을 함께 가져옴
+#  workers = ["김안전", "이작업", "박관리", "정안전"]
+# # for i, name(값이 2개로 나옴) in enumerate(workers):
+# #     print(f"{i} {name}")
+
+# for i, name in enumerate(workers, start=1):
+#     print(f"{i} {name}")
+
+# workers = ["김안전", "이작업", "박관리", "정안전", "최작업"]
+
+# # (1) 번호 매기기
+# for i, name in enumerate(workers, start=1):
+#     print(f"{i}번 작업자: {name}")
+
+# # (2) 진행 표시 [1/5]
+# for i, name in enumerate(workers, start=1):
+#     print(f"[{i}/{len(workers)}] {name} 점검 중...")
+
+# # (3) 첫 번째와 마지막만 다르게
+# for i, name in enumerate(workers, start=1):
+#     if i == 1:
+#         print(f"{name} - 첫 점검")
+#     elif i == len(workers):
+#         print(f"{name} - 마지막 점검")
+
+# zip 함수(컬렉션A, 컬렉션B) - 두 컬렉션의 같은 인덱스끼리 묶어줌(튜플쌍)
+
+# workers = ["김안전", "이작업", "박관리", "정안전", "최작업"]  #리스트[수정가능], 튜플(수정 불가)
+# scores = [78, 65, 92, 45, 80]
+
+# for name, score in zip(workers, scores):
+#     print(f"{name}: {score}점")
+
+# for i, (name, score) in enumerate(zip(workers, scores),1):
+#     print(f"{i}번 작업자: {name} - {score}점")
+
+# workers = ["김안전", "이작업", "박관리"]
+# times = ["09:00", "09:15", "09:30"]
+# ppe = [True, False, True]
+
+# # (1) 두 명단 zip
+# for name, time in zip(workers, times):
+#     print(f"{time} {name} 입장")
+
+# # (2) 세 명단 zip + 조건
+# for name, time, p in zip(workers, times, ppe):
+#     mark = "✓" if p else "✗"
+#     print(f"{mark} {time} {name}")
+
+# # (3) enumerate + zip : 괄호로 묶어서 받는다
+# for i, (name, time) in enumerate(zip(workers, times), start=1):
+#     print(f"{i}. {name} {time}")
+
+
+events = ["CAM01", "CAM02", "CAM01", "CAM03", "CAM01", "CAM02"]
+c1, c2, c3 = 0, 0, 0
+
+# for cam in events:
+#     if cam == "CAM01":
+#         c1 += 1
+#     elif cam == "CAM02":
+#         c2 += 1
+#     elif cam == "CAM03":
+#         c3 += 1
+# print(f"CAM01:{c1} CAM02:{c2} CAM03:{c3}")
+
+# if c1 >= c2 and c1 >= c3:
+#     print("최대발생: CAM01")
+# elif c2 >= c1 and c2 >= c3:
+#     print("최대발생: CAM02")
+# else:
+#     print("최대발생: CAM03")
+
+# total = c1 + c2 + c3
+
+# late_night = 0  
+# morning = 0    
+# regular = 0     
+# night = 0        
+
+# for hour in range(24):
+    
+#     if hour <= 5:
+#         status, limit = "🌙 심야", 50
+#         late_night += 1
+#     elif hour <= 8:          # 6, 7, 8
+#         status, limit = "🌅 아침 점검", 60
+#         morning += 1
+#     elif hour <= 17:         # 9 ~ 17
+#         status, limit = "⭐ 정규 작업", 70
+#         regular += 1
+#     else:                    # 18 ~ 23
+#         status, limit = "🌃 야간", 60
+#         night += 1
+
+#     print(f"{hour:02d}:00 {status} (경보 기준 {limit}점)")
+
+# print(f"심야 {late_night}h, 아침 {morning}h, 정규 {regular}h, 야간 {night}h")
+
+# times = ["09:00", "10:00", "11:00", "12:00", "13:00"]
+# scores = [25, 35, 78, 45, 82]
+# total = 0
+# max_score = scores[0]
+# max_time = times[0]
+# for t, s in zip(times, scores):
+#     total += s
+#     if s > max_score:
+#         max_score = s
+#         max_time = t
+# avg = total / len(scores)
+# print(f"합계 {total}, 평균 {avg:.1f}")
+# print(f"최고 {max_score}점 ({max_time})")
+# for t, s in zip(times, scores):
+#     if s >= 70:
+#         print(f"⚠ {t} {s}점")
+
+detection = ["정상 09:00", "정상 09:15", "치명적 위험 09:30", "정상 09:45"]
