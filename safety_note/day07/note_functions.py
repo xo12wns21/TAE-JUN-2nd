@@ -46,15 +46,14 @@ def summarize(name, detections, events):
     violations = count_violations(detections)
     rate = violations / total * 100
     alerts = find_alert_frames(detections)
-    by_type = count_by(events, "type")
+    count_by(events, "type")
     return [
         f"[{name}] 위반 {violations}/{total}프레임 ({rate:.0f}%)",
         f"  연속 알림 프레임: {alerts}",
-        f"  유형별: {by_type}",
+        f"{name} 2연속 기준: {find_alert_frames(detections, 2)}",
     ]
 
 
 for name, (detections, events) in cams.items():
     for line in summarize(name, detections, events):
         print(line)
-    print(f"{name} 2연속 기준: {find_alert_frames(detections, 2)}")
