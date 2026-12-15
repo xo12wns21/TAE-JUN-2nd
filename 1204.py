@@ -81,16 +81,74 @@
 #
 #   확인: 슬라이싱 뒤에도 원본 개수는 6건 그대로
 
-events = ["09:05 CAM01 정상", "09:18 CAM03 위험",
-          "09:25 CAM02 정상", "09:30 CAM01 PPE미착용",
-          "09:45 CAM04 정상", "10:00 CAM02 위험구역"]
-first_3 = events[:3]
-recent_5 = events[-5:]
-reversed_e = events[::-1]
+# events = ["09:05 CAM01 정상", "09:18 CAM03 위험",
+#           "09:25 CAM02 정상", "09:30 CAM01 PPE미착용",
+#           "09:45 CAM04 정상", "10:00 CAM02 위험구역"]
+# first_3 = events[:3]
+# recent_5 = events[-5:]
+# reversed_e = events[::-1]
 
-print("처음 3건:", first_3)
-print("최근 5건:")
-for e in recent_5:
-    print(" ", e)
-print("가장 최근:", reversed_e[0])
-print("원본 개수:", len(events))
+# print("처음 3건:", first_3)
+# print("최근 5건:")
+# for e in recent_5:
+#     print(" ", e)
+# print("가장 최근:", reversed_e[0])
+# print("원본 개수:", len(events))
+
+# 슬라이드 11. 실습 - append·pop으로 이벤트 큐 만들기
+# 아래 [조건]을 읽고 ____ 자리를 채우세요.
+#
+# [조건]
+#   ① 빈 큐에 이벤트 2건을 끝에 차례로 추가
+#   ② "[긴급] 화재감지"는 맨 앞(0번)에 끼워 넣기
+#   ③ 다른 카메라 이벤트 2건 묶음을 한 번에 이어 붙이기
+#   ④ "대기 ○건: [...]" 출력
+#   ⑤ 맨 앞 이벤트를 꺼내 "처리: ○" 출력 후 "남은 ○건"
+#
+#   확인: 처리되는 것은 [긴급] 화재감지, 남은 건수는 4건
+
+# queue = []
+# queue.append("09:05 CAM01 정상")
+# queue.append("09:15 CAM03 위험")
+
+# # (2) 긴급 이벤트는 맨 앞에
+# queue.insert(0, "[긴급] 화재감지")
+
+# # (3) 다른 카메라 묶음 합치기
+# queue.extend(["09:40 CAM05 정상", "09:42 CAM06 정상"])
+# print(f"대기 {len(queue)}건:", queue)
+
+# # (4) 앞에서부터 꺼내 처리
+# first = queue.pop(0)
+# print("처리:", first)
+# print(f"남은 {len(queue)}건")
+
+import json
+with open("data/config.json", "r", encoding="utf-8") as f:
+    config = json.load(f)
+print("현장:", config["site"])
+
+# (1) 구역별 이름·위험도·카메라 수
+for zone, info in config["zones"].items():
+    print(f"{zone} {info['name']} 위험도 {info['risk']} 카메라 {len(info['cameras'])}대")
+
+# (2) 위험도 "상" 구역의 카메라 모으기
+cams = []
+for zone, info in config["zones"].items():
+    if info["risk"] == "상":
+        cams = cams + info["cameras"]
+print("상 구역 카메라:", cams)
+
+# (3) 이벤트 신뢰도를 구역 기준과 비교
+events = [("A구역", 0.78), ("B구역", 0.78), ("D구역", 0.90), ("E구역", 0.95)]
+for zone, conf in events:
+    info = config["zones"].get(zone)
+    if info is None:
+        print(f"{zone}: 설정 없음")
+    elif conf >= info["min_confidence"]:
+        print(f"{zone} {conf}: 경보")
+    else:
+        print(f"{zone} {conf}: 보류 (기준 {info['min_confidence']})")
+
+# (4) 알림 받을 사람
+print("알림:", ", ".join(config["alert"]["notify"]))

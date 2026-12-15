@@ -69,3 +69,91 @@
 #name = "*********qkrxowns*****"
 #print(name.strip("*")) - qkrxowns
 
+# def parse_line(line):
+#     parts = line.strip().split()
+#     return {"발생시각": parts[0] + " " + parts[1], "수준": parts[2], "위치": parts[3],
+#             "유형": parts[4], "신뢰도": float(parts[5])}
+
+# def parse_file(path):
+#     events, bad = [], []
+#     num = 0
+#     with open(path, "r", encoding="utf-8") as f:
+#         for line in f:
+#             num += 1
+#             if not line.strip() or line.startswith("WARN") or line.startswith("#"):
+#                 continue
+#             try:
+#                 events.append(parse_line(line))
+#             except (ValueError, IndexError):
+#                 bad.append(num)
+#     return events, bad
+
+# events, bad = parse_file("data/control_log.txt")
+# print("처리", len(events), "건 / 깨진 줄 번호:", bad)
+
+# levels = {}
+# for e in events:
+#     levels[e["수준"]] = levels.get(e["수준"], 0) + 1
+# print("수준별:", levels)
+# rate = len(events) / (len(events) + len(bad)) * 100
+# print(f"처리율: {rate:.0f}%")
+
+# from datetime import datetime
+# FMT = "%Y-%m-%d %H:%M:%S"
+# def parse_line(line):
+#     parts = line.strip().split()
+#     return {"발생시각": parts[0] + " " + parts[1], "수준": parts[2], "위치": parts[3],
+#             "유형": parts[4], "신뢰도": float(parts[5])}
+
+# events = []
+# with open("data/control_log.txt", "r", encoding="utf-8") as f:
+#     for line in f:
+#         try:
+#             events.append(parse_line(line))
+#         except (IndexError, ValueError):
+#             continue
+
+# # (1) 문자열 시각 → datetime
+# for e in events:
+#     e["dt"] = datetime.strptime(e["발생시각"], FMT)
+# warns = [e for e in events if e["수준"] == "WARN"]
+
+# # (2) 09:00~10:00 WARN 개수
+# start, end = datetime(2026, 12, 3, 9, 0), datetime(2026, 12, 3, 10, 0)
+# n = 0
+# for e in warns:
+#     if e["dt"] >= start and e["dt"] < end:
+#         n += 1
+# print("09시대 WARN:", n, "건")
+
+# # (3) 시간대별 WARN
+# by_hour = {}
+# for e in warns:
+#     h = e["dt"].hour
+#     by_hour[h] = by_hour.get(h, 0) + 1
+# print("시간대별:", by_hour)
+
+# # (4) WARN 사이 가장 긴 공백
+# longest, at = 0, None
+# for i in range(1, len(warns)):
+#     gap = (warns[i]["dt"] - warns[i - 1]["dt"]).total_seconds() / 60
+#     if gap > longest:
+#         longest = gap
+#         at = warns[i - 1]["dt"]
+# print(f"가장 긴 공백: {longest:.0f}분 ({at.strftime('%H:%M')} 이후)")
+
+# import time
+# import numpy as np
+
+# value = list(range(1000000))
+# start = time.time()
+# doubled = [V * 2 for V in value]
+# t_list = time.time() - start
+
+# arr = np.array(value)
+# start = time.time()
+# doubled_np = arr * 2
+# t_np = time.time() - start
+
+# print(doubled[:3], doubled_np[:3])
+# print(f"리스트 {t_list:.4f}초 / 배열 {t_np:.4f}초 -> 약 {t_list / t_np:.0f}배")

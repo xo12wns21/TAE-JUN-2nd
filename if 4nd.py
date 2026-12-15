@@ -571,15 +571,11 @@
 # # (3) enumerate + zip : 괄호로 묶어서 받는다
 # for i, (name, time) in enumerate(zip(workers, times), start=1):
 #     print(f"{i}. {name} {time}")
-
-
-events = ["CAM01", "CAM02", "CAM01", "CAM03", "CAM01", "CAM02"]
-c1, c2, c3 = 0, 0, 0
-
 # for cam in events:
 #     if cam == "CAM01":
 #         c1 += 1
 #     elif cam == "CAM02":
+
 #         c2 += 1
 #     elif cam == "CAM03":
 #         c3 += 1
@@ -635,4 +631,49 @@ c1, c2, c3 = 0, 0, 0
 #     if s >= 70:
 #         print(f"⚠ {t} {s}점")
 
-detection = ["정상 09:00", "정상 09:15", "치명적 위험 09:30", "정상 09:45"]
+
+# 슬라이드 9. 실습 - in으로 명단 검색하기
+# 아래 [조건]을 읽고 ____ 자리를 채우세요.
+#
+# [조건]
+#   ① 이름을 입력받아 등록 명단에 있으면 "✓ 이름: 등록", 없으면 "✗ 이름: 미등록"
+#   ② CAM03이 활성 카메라 목록에 없으면 "⚠️ CAM03 꺼져 있음"
+#   ③ 들어온 이벤트 중 위험 키워드 목록에 있는 것만 "⚠️ 이벤트" 출력
+#
+#   확인: 김안전 / 홍길동 두 번 실행, ③은 낙상감지·PPE미착용 2건
+
+# registered = ["김안전", "이작업", "박관리"]
+# active_cams = ["CAM01", "CAM02", "CAM04"]
+# danger_kw = ["위험감지", "낙상감지", "PPE미착용"]
+
+# # (2) 작업자 등록 여부
+# target = input("이름: ").strip()
+# if target in registered:
+#     print(f"✓ {target}: 등록")
+# else:
+#     print(f"✗ {target}: 미등록")
+
+# # (3) 카메라 활성 여부
+# cam = "CAM03"
+# if cam not in active_cams:
+#     print(f"⚠️ {cam} 꺼져 있음")
+
+# # (4) 들어온 이벤트 일괄 분류
+# incoming_events = ["정상", "낙상감지", "정상", "PPE미착용"]
+# for e in incoming_events:
+#     if e in danger_kw:
+#         print(f"⚠️ {e}")
+
+# append(값) - 끝에 한 개 추가-가장 자주 사용, 시간순 누적
+# insert(인덱스, 값) - 중간에 추가
+# reverse() - 뒤집기
+#sort() - 정렬
+#strip() - 공백 제거
+# queue.append("09:15 CAM02")
+# print(queue)
+
+# queue = ["09:00 CAM01", "09:15 CAM02", "09:30 CAM03"]
+# queue.append("09:45 CAM04")
+# queue.append("09:50 CAM05")
+# print(queue)
+
