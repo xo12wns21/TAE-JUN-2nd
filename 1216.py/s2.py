@@ -3,7 +3,9 @@ import cv2  # 뒤집힌 화면을 바로잡으려고 불러온다
 
 base = cv2.imread("data/cctv_day.png")  # 바르게 설치된 기준 화면
 worker = base[106:200, 60:82]  # 기준 화면의 작업자
-cameras = {"CAM01": ("data/cctv_day.png", "normal", (60, 106, 82, 200)), "CAM02": ("data/cam_mirror.png", "mirror", (238, 106, 260, 200)), "CAM05": ("data/cam_upside.png", "upside", (238, 40, 260, 134))}  # 경로, 방향, 찾은 좌표
+cameras = {"CAM01": ("data/cctv_day.png", "normal", (60, 106, 82, 200)),
+           "CAM02": ("data/cam_mirror.png", "mirror", (238, 106, 260, 200)),    
+           "CAM05": ("data/cam_upside.png", "upside", (238, 40, 260, 134))}  # 경로, 방향, 찾은 좌표
 
 
 def fix_view(img, mode):
