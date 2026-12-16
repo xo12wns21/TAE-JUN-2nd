@@ -391,3 +391,59 @@
 # print("저장: bright_200.png")
 # # 출력: [운영 메모] 구역 밖 밝은 픽셀 대부분은 창문 빛이다. ...
 # print("[운영 메모] 구역 밖 밝은 픽셀 대부분은 창문 빛이다. 200은 안전모를 잡으면서 노란 테두리를 빼는 값이지만, 창문은 기준값만으로는 못 거른다.")
+
+
+# # resize로 크기만 바꿔 본 앞 코드다. 이번 문제는 좌표를 같은 비율로 옮긴다
+# import cv2
+#
+# img = cv2.imread("data/cctv_day.png")
+# h, w = img.shape[:2]
+# print("원본 가로", w, "세로", h)
+#
+# big = cv2.resize(img, (640,400))
+# print("2배:", big.shape)
+#
+# new_w = 500
+# scale = new_w / w
+# new_h = round(h * scale)
+# keep = cv2.resize(img, (new_w, new_h))
+# print("배율:", scale, keep.shape)
+#
+# small = cv2.resize(img,None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+# print("절반:", small.shape)
+# wrong = cv2.resize(img, (400,640))
+# print("순서 실수:", wrong.shape)
+
+# 크기를 바꾸면 좌표도 같은 비율로 옮겨야 같은 칸을 가리킨다
+# import cv2
+
+# # 낮 사진이다. 가로 320, 세로 240
+# img = cv2.imread("data/cctv_day.png")
+# # 세로는 행, 가로는 열이라 그 순서로 풀어 둔다
+# h, w = img.shape[:2]
+# # 조끼가 있는 원본 칸이다
+# x, y = 70, 140
+
+# # cv2.resize는 (가로, 세로)다. 가로는 640, 세로는 480으로 두 배가 된다
+# big = cv2.resize(img, (640, 480))
+# # 가로가 몇 배가 됐는지가 좌표에 곱할 배율이다
+# scale = 640 / w
+# # 원본 칸에 배율을 곱해야 키운 화면의 같은 자리로 간다
+# bx, by = round(x * scale), round(y * scale)
+# # 키운 화면에서는 바꾼 좌표로 읽어야 조끼 색이 나온다
+# print("큰 화면 좌표:", (bx, by), big[by, bx])
+# # 원본 좌표를 그대로 쓰면 다른 칸이라 색이 다르다
+# print("좌표를 안 바꾸면:", big[y, x])
+
+# # 키운 좌표를 배율로 나누면 원본 칸으로 돌아온다
+# ox, oy = round(bx / scale), round(by / scale)
+# # 돌아온 칸의 색이 원본 조끼와 같은지 본다
+# print("복원:", (ox, oy), img[oy, ox])
+
+# # 소수로 줄였다가 다시 키우면 반올림 때문에 어긋날 수 있다
+# print("작은 화면은 거치면:", end=" ")
+# # 181의 0.25배는 45.25라 반올림하면 45가 된다
+# sx = round(181 * 0.25)
+
+# # 45를 다시 4배하면 180이라 181로 돌아오지 않는다
+# print(181, "→", sx, "→", round(sx / 0.25))

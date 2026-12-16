@@ -86,66 +86,32 @@
 # # 출력: BGR: [ 31 119 242] → RGB: [242 119  31]
 # print(f"BGR: {pixel} → RGB: {rgb[140, 70]}")
 
-# (x, y) 칸의 색을 읽고, 가로·세로 박스를 모서리 표기로 바꾼 뒤 화면 안에서만 자른다
-import cv2
+# import cv2
 
-# 낮 사진이다. 지점과 박스는 이 화면의 좌표다
-img = cv2.imread("data/cctv_day.png")
-# 이름은 출력에 쓰고, 값은 가로·세로 칸이다. 배열은 행이 세로라 y를 앞에 둔다
-points = {"안전모": (70, 112), "조끼": (70, 140), "창문": (250, 30)}
-# 왼쪽 위와 가로·세로는 (x, y, w, h)다. 3번은 오른쪽·아래로 화면을 넘어간다
-boxes = [(60, 106, 22, 94), (190, 148, 18, 69), (290, 190, 60, 70)]
+# img = cv2.imread("data/cctv_day.png")
+# mirror = cv2.flip(img, 1) # 좌우 반전
+# upside = cv2.flip(img, 0) # 상하 반전
+# r180 = cv2.rotate(img, cv2.ROTATE_180) # 180도 회전
+# r90 = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE) # 90도 회전
 
+# print(img.shape, mirror.shape, upside.shape, r180.shape, r90.shape)
+# print("좌우 반전 = [:,::-1]",(mirror == img[:,::-1]))
+# print("180도 = 좌우 + 상하:",(r180 == cv2.flip(cv2.flip(img, 1), 0)))
+# print("180도 = 상하 반전 :",(r180 == upside).all())
 
-def to_xyxy(box):
-    # 가로·세로 표기를 네 수로 풀어야 모서리로 바꿀 수 있다
-    x, y, w, h = box
-    # 오른쪽 끝은 시작에 가로를 더한 값이다. 화면 밖이어도 여기서는 그대로 둔다
-    x2 = x + w
-    # 아래 끝은 시작에 세로를 더한 값이다
-    y2 = y + h
-    # 왼쪽 위 (x, y)와 오른쪽 아래 (x2, y2)를 한 묶음으로 돌려준다
-    return x, y, x2, y2
+#반전하면 점은 어디로 갈까
+# import cv2
+# img = cv2.imread("data/cctv_day.png")
+# h, w = img.shape[:2]
+# x, y = 70, 140
 
+# mirror = cv2.flip(img, 1)
+# mx = w - 1 - x
+# print("좌우 반전 점:", (mx, y), mirror[y, mx]) 
 
-def crop(image, box):
-    # shape는 세로, 가로 순서라 화면 끝을 그 순서로 풀어 둔다
-    height, width = image.shape[:2]
-    # 넘어온 박스는 이미 모서리 표기다. 화면 밖 값은 아래에서 자른다
-    x1, y1, x2, y2 = box
-    # 왼쪽이나 위가 0보다 작으면 화면 시작 칸에 붙인다
-    x1 = max(0, x1)
-    y1 = max(0, y1)
-    # 오른쪽이나 아래가 화면보다 크면 마지막 칸 다음에서 끊는다
-    x2 = min(width, x2)
-    y2 = min(height, y2)
-    # 행은 y, 열은 x다. 원본이 바뀌지 않게 그 구역만 복사해 돌려준다
-    return image[y1:y2, x1:x2].copy()
+# r180 = cv2.rotate(img, cv2.ROTATE_180)
+# rx, ry = w-1-x, h-1-y
+# print("180도 회전 점:", (rx, ry), r180[ry, rx])
 
-
-# 세 지점을 적힌 순서대로 꺼내 그 칸의 파랑·초록·빨강을 보여 준다
-for name, (x, y) in points.items():
-    # 배열은 [세로, 가로]라 y행 x열의 한 칸을 읽는다
-    pixel = img[y, x]
-    # 출력: 안전모 (x=70, y=112) → [247 245 246]
-    print(f"{name} (x={x}, y={y}) → {pixel}")
-
-# 박스 번호는 1부터다. 저장 파일 이름도 이 번호를 따른다
-for number, box in enumerate(boxes, start=1):
-    # 비교에 쓰는 것은 원래 가로·세로뿐이다. 시작 칸은 모서리 표기에 이미 있다
-    _, _, w, h = box
-    # 화면 밖을 포함한 모서리 표기다. 출력 앞 괄호가 이 값이다
-    x1, y1, x2, y2 = to_xyxy(box)
-    # 가장자리에 맞춘 뒤 잘라 복사한다
-    cropped = crop(img, (x1, y1, x2, y2))
-    # 잘린 결과는 세로, 가로, 색 순서다
-    size = tuple(cropped.shape)
-    # 세로나 가로가 줄었으면 박스가 화면 밖으로 나갔다는 뜻이다
-    mark = ""
-    if size[0] != h or size[1] != w:
-        # 출력 예: ← 화면 밖 잘림
-        mark = " ← 화면 밖 잘림"
-    # 출력: 박스 1: (60, 106, 82, 200) → (94, 22, 3)
-    print(f"박스 {number}: ({x1}, {y1}, {x2}, {y2}) → {size}{mark}")
-    # crop1.png부터 자른 사진을 순서대로 저장한다
-    cv2.imwrite(f"crop{number}.png", cropped)
+# print("원본 픽셀:", img[y, x])
+# print("한번 더 계산하면:", w-1-mx)
