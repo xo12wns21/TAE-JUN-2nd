@@ -1,8 +1,8 @@
-import pandas as pd
+# import pandas as pd
 
-df=pd.read_csv('data/events_raw.csv', encoding='utf-8-sig')
+# df=pd.read_csv('data/events_raw.csv', encoding='utf-8-sig')
 
-# print(df)
+# # print(df)
 #print(df.shape) # 행과 열의 개수 (128,7)
 #print(df.info()) # 데이터 타입 확인
 #print(df.columns) # 열의 이름
@@ -36,18 +36,46 @@ df=pd.read_csv('data/events_raw.csv', encoding='utf-8-sig')
 # # 4) describe() 로 전체 파악
 # print(df['신뢰도'].describe())
 
-print("------------------------")
-check_data=df['신뢰도'].dtypes
-print(check_data)
+# print("------------------------")
+# check_data=df['신뢰도'].dtypes
+# print(check_data)
 
-score = pd.to_numeric(df['신뢰도'], errors='coerce')
-print(score)
+# score = pd.to_numeric(df['신뢰도'], errors='coerce')
+# print(score)
 
-mean_date = score.mean()
-max_date = score.max()
-min_date = score.min()
-median_date = score.median()
+# mean_date = score.mean()
+# max_date = score.max()
+# min_date = score.min()
+# median_date = score.median()
 
-print(mean_date.round(2), max_date.round(2), min_date.round(2), median_date.round(2))
+# print(mean_date.round(2), max_date.round(2), min_date.round(2), median_date.round(2))
 
-print(score.describe().round(2))
+# print(score.describe().round(2))
+# print("------------------------")
+# # 작업자번호가 숫자(25.0)로 읽혀 앞의 0이 사라졌으므로,
+# # 앞에 '0000'을 붙인 뒤 오른쪽(right) 4글자만 잘라 '0025' 형태로 맞춤
+# worker = '0000' + df['작업자번호'].astype('Int64').astype(str)
+# df['작업자번호'] = worker.str[-4:]   # right(4) : 오른쪽 4글자
+
+# result = df[(df['작업자번호'] == '0025') | (df['작업자번호'] == '0040')]
+# print(result[['이벤트ID', '발생시각', '구역', '작업자번호']])
+
+# right = df.copy()
+# right['작업자번호'] = ('0000' + right['작업자번호'].astype('Int64').astype(str)).str[-4:]  # 오른쪽(right) 4글자
+
+# COND1 = (right['작업자번호'] =='0025')
+# COND2 = (right['작업자번호'] =='0040')
+# result = right[COND1 | COND2][['이벤트ID', '발생시각', '구역', '작업자번호']]
+# print(result)
+
+# result= (COND1 | COND2).sum()
+# print("자료개수",result)
+
+# result2= len(right[COND1 | COND2])
+# print(result2)
+
+# print((right["작업자번호"]=='0025').sum())
+
+# date = right[right["작업자번호"]=='0025']
+# print(date)
+# print(len(date))
