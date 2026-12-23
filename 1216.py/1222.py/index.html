@@ -1,0 +1,312 @@
+# v0 이용해보기
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작업장 사진 확인</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1a1d23;
+    --muted: #5b6270;
+    --line: #dfe3ea;
+    --blue: #1f5fd6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Geist", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h1 { margin: 0; font-size: 30px; line-height: 1.3; }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 340px 1fr; }
+  }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .field { display: flex; flex-direction: column; gap: 10px; }
+  .label { font-weight: 700; font-size: 20px; }
+  .hint { color: var(--muted); font-size: 16px; margin: 0; }
+
+  .drop {
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.over { border-color: var(--blue); }
+  .drop:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .drop strong { color: var(--blue); font-size: 19px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .file-name { font-size: 16px; color: var(--muted); word-break: break-all; }
+
+  .slider-row { display: flex; align-items: center; gap: 14px; }
+  input[type=range] { flex: 1; accent-color: var(--blue); height: 28px; }
+  .value {
+    min-width: 60px; text-align: right; font-weight: 700;
+    font-variant-numeric: tabular-nums; font-size: 20px;
+  }
+  .reset {
+    align-self: flex-start;
+    background: none; border: none; padding: 0;
+    color: var(--blue); font: inherit; font-size: 16px;
+    text-decoration: underline; cursor: pointer;
+  }
+
+  select {
+    font: inherit; font-size: 19px;
+    padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+  }
+  select:focus, .reset:focus-visible, .analyze:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 2px;
+  }
+
+  .analyze {
+    font: inherit; font-size: 21px; font-weight: 700;
+    padding: 16px;
+    border: none; border-radius: 10px;
+    background: var(--blue); color: var(--bg);
+    cursor: pointer;
+  }
+  .analyze:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+
+  .results { display: flex; flex-direction: column; gap: 20px; }
+  .main-view {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    min-height: 460px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .empty { font-size: 24px; font-weight: 700; color: var(--muted); text-align: center; padding: 24px; }
+  .stage { position: relative; display: none; max-width: 100%; }
+  .stage img { display: block; max-width: 100%; max-height: 560px; }
+  .zone-box {
+    position: absolute;
+    border: 4px solid var(--blue);
+    border-radius: 4px;
+    display: none;
+  }
+  .zone-tag {
+    position: absolute; top: -36px; left: -4px;
+    background: var(--blue); color: var(--bg);
+    font-size: 16px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px 4px 0 0;
+    white-space: nowrap;
+  }
+
+  .bottom {
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+  }
+  @media (min-width: 700px) { .bottom { grid-template-columns: 260px 1fr; } }
+  .crop-card, .desc-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .crop-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .crop-frame canvas { max-width: 100%; max-height: 100%; display: none; }
+  .crop-frame span { color: var(--muted); font-size: 16px; text-align: center; padding: 8px; }
+  .desc-card ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 19px; }
+  .desc-card ol li::marker { color: var(--blue); font-weight: 700; }
+  .placeholder-line { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>작업장 사진 확인</h1>
+
+  <div class="layout">
+    <section class="panel" aria-label="사진 설정">
+      <div class="field">
+        <span class="label" id="upload-label">사진 올리기</span>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" aria-labelledby="upload-label">
+          <strong>사진 선택하기</strong>
+          <span class="hint">또는 사진을 이 칸으로 끌어다 놓으세요</span>
+          <span class="file-name" id="file-name">선택된 사진 없음</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label class="label" for="brightness">밝기</label>
+        <div class="slider-row">
+          <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+          <output class="value" id="brightness-value" for="brightness">0</output>
+        </div>
+        <button type="button" class="reset" id="reset">밝기 처음 값으로</button>
+      </div>
+
+      <div class="field">
+        <label class="label" for="zone">구역 선택</label>
+        <select id="zone">
+          <option value="danger">위험구역</option>
+          <option value="aisle">통로</option>
+        </select>
+      </div>
+
+      <button type="button" class="analyze" id="analyze" disabled>분석하기</button>
+    </section>
+
+    <section class="results" aria-label="확인 결과">
+      <div class="main-view">
+        <p class="empty" id="empty">사진을 먼저 올려 주세요</p>
+        <div class="stage" id="stage">
+          <img id="photo" alt="올린 작업장 사진">
+          <div class="zone-box" id="zone-box"><span class="zone-tag" id="zone-tag"></span></div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="crop-card">
+          <span class="label">구역 사진</span>
+          <div class="crop-frame">
+            <canvas id="crop" role="img" aria-label="선택한 구역만 자른 사진"></canvas>
+            <span id="crop-empty">분석하기를 누르면 보입니다</span>
+          </div>
+        </div>
+        <div class="desc-card" aria-live="polite">
+          <span class="label">설명</span>
+          <ol id="desc">
+            <li class="placeholder-line">사진을 올려 주세요.</li>
+            <li class="placeholder-line">밝기와 구역을 고르세요.</li>
+            <li class="placeholder-line">분석하기 버튼을 누르세요.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fileInput = $('file'), drop = $('drop'), fileName = $('file-name');
+  const slider = $('brightness'), sliderValue = $('brightness-value');
+  const zoneSelect = $('zone'), analyzeBtn = $('analyze');
+  const empty = $('empty'), stage = $('stage'), photo = $('photo');
+  const zoneBox = $('zone-box'), zoneTag = $('zone-tag');
+  const crop = $('crop'), cropEmpty = $('crop-empty'), desc = $('desc');
+
+  // 화면 표시용 고정 영역 (이미지 크기 대비 비율)
+  const ZONES = {
+    danger: { name: '위험구역', x: 0.30, y: 0.20, w: 0.40, h: 0.45 },
+    aisle:  { name: '통로',     x: 0.05, y: 0.68, w: 0.90, h: 0.28 },
+  };
+
+  let objectUrl = null;
+
+  const brightnessFilter = () => `brightness(${1 + Number(slider.value) / 100})`;
+  const signed = (v) => (v > 0 ? `+${v}` : `${v}`);
+
+  function loadFile(file) {
+    if (!file || !file.type.startsWith('image/')) return;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    photo.src = objectUrl;
+    fileName.textContent = file.name;
+    empty.style.display = 'none';
+    stage.style.display = 'block';
+    analyzeBtn.disabled = false;
+    clearResult();
+  }
+
+  function clearResult() {
+    zoneBox.style.display = 'none';
+    crop.style.display = 'none';
+    cropEmpty.style.display = 'block';
+    cropEmpty.textContent = '분석하기를 누르면 보입니다';
+    desc.innerHTML = '<li class="placeholder-line">사진이 올라갔습니다.</li>' +
+      '<li class="placeholder-line">밝기와 구역을 고르세요.</li>' +
+      '<li class="placeholder-line">분석하기 버튼을 누르세요.</li>';
+  }
+
+  function applyBrightness() {
+    sliderValue.textContent = signed(Number(slider.value));
+    photo.style.filter = brightnessFilter();
+    if (crop.style.display === 'block') drawCrop();
+  }
+
+  function drawCrop() {
+    const z = ZONES[zoneSelect.value];
+    const sw = photo.naturalWidth * z.w, sh = photo.naturalHeight * z.h;
+    const sx = photo.naturalWidth * z.x, sy = photo.naturalHeight * z.y;
+    crop.width = Math.round(sw);
+    crop.height = Math.round(sh);
+    const ctx = crop.getContext('2d');
+    ctx.filter = brightnessFilter();
+    ctx.drawImage(photo, sx, sy, sw, sh, 0, 0, crop.width, crop.height);
+    crop.setAttribute('aria-label', `${z.name}만 자른 사진`);
+  }
+
+  function analyze() {
+    if (!photo.src) return;
+    const z = ZONES[zoneSelect.value];
+    zoneBox.style.left = `${z.x * 100}%`;
+    zoneBox.style.top = `${z.y * 100}%`;
+    zoneBox.style.width = `${z.w * 100}%`;
+    zoneBox.style.height = `${z.h * 100}%`;
+    zoneTag.textContent = z.name;
+    zoneBox.style.display = 'block';
+
+    drawCrop();
+    crop.style.display = 'block';
+    cropEmpty.style.display = 'none';
+
+    const v = Number(slider.value);
+    const lines = [
+      `선택한 구역은 ${z.name}이며, 결과 사진에 파란 테두리로 표시했습니다.`,
+      `밝기는 ${signed(v)}(으)로 맞춘 상태입니다.`,
+      `구역 사진을 보고 안전 상태를 직접 확인해 주세요.`,
+    ];
+    desc.innerHTML = '';
+    lines.forEach((t) => { const li = document.createElement('li'); li.textContent = t; desc.appendChild(li); });
+  }
+
+  fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', (e) => loadFile(e.dataTransfer.files[0]));
+
+  slider.addEventListener('input', applyBrightness);
+  $('reset').addEventListener('click', () => { slider.value = 0; applyBrightness(); slider.focus(); });
+  zoneSelect.addEventListener('change', () => { if (zoneBox.style.display === 'block') analyze(); });
+  analyzeBtn.addEventListener('click', analyze);
+</script>
+</body>
+</html>
