@@ -42,23 +42,23 @@ def brighten(image, value):
     result = np.clip(total, 0, 255).astype(np.uint8)   # 0~255로 자르고 다시 사진 형식으로
     white = (result.mean(axis=2) == 255).mean() * 100  # R, G, B가 모두 255인 픽셀의 비율(%)
     text = (f"평균 밝기 {image.mean():.0f} → {result.mean():.0f}, "
-            f"하얗게 된 픽셀 {white:.1f}%")
-    return result, text
+            f"하얗게 된 픽셀 {white:.1f}%")             # 보정 전후 평균과 비율을 한 줄로
+    return result, text                                # 결과 사진과 설명을 함께 반환
 
 # ④ 화면 배치와 연결
 with gr.Blocks(title="밝기 보정") as app:
-    photo = gr.Image(label="사진", type="numpy")       # 함수에 RGB 배열로 전달
-    level = gr.Slider(-100, 100, value=0, step=5, label="밝기")
-    button = gr.Button("밝기 보정")
-    output = gr.Image(label="결과 사진")
-    info = gr.Textbox(label="설명")
+    photo = gr.Image(label="사진", type="numpy")       # 사진을 올리는 칸 (RGB 배열로 전달)
+    level = gr.Slider(-100, 100, value=0, step=5, label="밝기")  # 더할 밝기 값
+    button = gr.Button("밝기 보정")                    # 실행 버튼
+    output = gr.Image(label="결과 사진")               # 결과 사진 칸
+    info = gr.Textbox(label="설명")                    # 설명 글 칸
     button.click(brighten, [photo, level], [output, info])    # 버튼을 누르면 실행
     level.release(brighten, [photo, level], [output, info])   # 슬라이더를 놓으면 실행
 
 if __name__ == "__main__":
     # ⑤ 화면을 켜기 전에 함수부터 시험
     for path, value in tests:
-        _, message = brighten(read_rgb(path), value)
+        _, message = brighten(read_rgb(path), value)   # 사진은 버리고 설명만 받기
         print(f"{path} {value:+d}: {message}")
-    print("사진 없음:", brighten(None, 0))
+    print("사진 없음:", brighten(None, 0))             # 사진이 없을 때 시험
     app.launch(inbrowser=True)                         # 화면을 켜고 브라우저 창을 자동으로 열기
