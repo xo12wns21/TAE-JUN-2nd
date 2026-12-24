@@ -45,3 +45,57 @@ def empty_bad(image):                                  # 결과 사진과 설명
 photo = np.full((20, 30, 3), 200, np.uint8)            # 가로 30, 세로 20, 밝기 200
 
 # 여기에 코드를 작성하세요
+
+def bright_good(image, value):
+    total = image.astype(np.int16) + value
+    return np.clip(total, 0, 255).astype(np.uint8)
+
+def draw_good(image):
+    result = image.copy()
+    cv2.rectangle(result, (2, 2), (6, 4), (255, 0, 0), 1)
+    return result
+
+def crop_good(image, x1, y1, x2, y2):
+    return image[y1:y2, x1:x2]
+
+def empty_good(image):
+    if image is None:
+        return None, "사진을 먼저 올려 주세요"
+    return image, "완료"
+
+def test_bright(func):
+    result = func(photo, 100)
+    return np.array_equal(result[0, 0], [255, 255, 255])
+
+def test_draw(func):
+    original = photo.copy()
+    result = func(original)
+    if np.array_equal(result, photo):
+        return False
+    return np.array_equal(original, photo)
+
+def test_crop(func):
+    result = func(photo, 5, 2, 25, 10)
+    return result.shape == (8, 20, 3)
+
+def test_empty(func):
+    return func(None) == (None, "사진을 먼저 올려 주세요")
+
+def to_text(passed):
+    if passed:
+        return "맞음"
+    return "틀림"
+
+tests = {
+    "밝기": (test_bright, bright_bad, bright_good),
+    "그리기": (test_draw, draw_bad, draw_good),
+    "자르기": (test_crop, crop_bad, crop_good),
+    "빈 입력": (test_empty, empty_bad, empty_good),
+}
+
+for name, (test, bad, good) in tests.items():
+    print(f"{name}: 고치기 전 {to_text(test(bad))} → 고친 뒤 {to_text(test(good))}")
+
+before = bright_bad(photo, 100)[0, 0, 0]
+after = bright_good(photo, 100)[0, 0, 0]
+print(f"200 + 100 = {before} (고치기 전) / {after} (고친 뒤)")

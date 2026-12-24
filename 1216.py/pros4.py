@@ -173,23 +173,86 @@
 
 # fig.show()   # 그래프를 바로 보려면 맨 앞의 #을 지운다
 
-import numpy as np
-import gradio as gr
+# import numpy as np
+# import gradio as gr
  
-def brighten(image, value):                      # 사진, 밝기 값
-    result = image.astype(int) + int(value)      # 넓은 자료형에서 더하고
-    return np.clip(result, 0, 255).astype(np.uint8)     # 0~255로 자른다
+# def brighten(image, value):                      # 사진, 밝기 값
+#     result = image.astype(int) + int(value)      # 넓은 자료형에서 더하고
+#     return np.clip(result, 0, 255).astype(np.uint8)     # 0~255로 자른다
  
-with gr.Blocks(title="밝기 보정") as demo:
-    gr.Markdown("# 작업장 사진 밝기 보정")
-    photo = gr.Image(label="원본 사진")
-    level = gr.Slider(-100, 100, value=0, step=5, label="밝기")
-    button = gr.Button("적용", variant="primary")
-    output = gr.Image(label="결과 사진")
+# with gr.Blocks(title="밝기 보정") as demo:
+#     gr.Markdown("# 작업장 사진 밝기 보정")
+#     photo = gr.Image(label="원본 사진")
+#     level = gr.Slider(-100, 100, value=0, step=5, label="밝기")
+#     button = gr.Button("적용", variant="primary")
+#     output = gr.Image(label="결과 사진")
  
-    button.click(brighten, inputs=[photo, level], outputs=output)     # 눌렀을 때
-    level.release(brighten, inputs=[photo, level], outputs=output)    # 손잡이를 놓았을 때
+#     button.click(brighten, inputs=[photo, level], outputs=output)     # 눌렀을 때
+#     level.release(brighten, inputs=[photo, level], outputs=output)    # 손잡이를 놓았을 때
  
-sample = np.array([[[10, 120, 240]]], dtype=np.uint8)                 # 픽셀 하나로 시험
-print(sample[0, 0], "→ +40:", brighten(sample, 40)[0, 0], "→ -40:", brighten(sample, -40)[0, 0])
-demo.launch()
+# sample = np.array([[[10, 120, 240]]], dtype=np.uint8)                 # 픽셀 하나로 시험
+# print(sample[0, 0], "→ +40:", brighten(sample, 40)[0, 0], "→ -40:", brighten(sample, -40)[0, 0])
+# demo.launch()
+
+
+# import numpy as np
+ 
+# def brighten(image, value):
+#     return np.clip(image.astype(int) + value, 0, 255).astype(np.uint8)
+ 
+# original = np.array([60, 120, 200], dtype=np.uint8)     # 어두운 곳, 중간, 밝은 곳
+ 
+# step = original                                  # 결과를 다음 입력으로 쓴다
+# for value in [40, 80, 0]:                        # 슬라이더를 40, 80, 0으로 움직였다
+#     step = brighten(step, value)
+#     print(f"이어서 계산  밝기 {value:2}: {step}")
+ 
+# for value in [40, 80, 0]:                        # 언제나 원본에서 시작한다
+#     print(f"원본에서 계산 밝기 {value:2}: {brighten(original, value)}")
+
+# import os                                              # 파일 경로를 합치기 위해 가져온다
+# import sys                                             # 모듈을 찾을 폴더를 추가하기 위해 가져온다
+
+# HERE = os.path.dirname(os.path.abspath(__file__))      # 이 파일이 들어 있는 폴더를 구한다
+# ROOT = os.path.dirname(HERE)                           # 상위 폴더인 safety를 구한다
+# sys.path.insert(0, os.path.join(ROOT, "data", "data1224"))  # event_stats.py가 있는 폴더를 검색 경로에 넣는다
+
+# import gradio as gr                                    # 화면을 만들기 위해 가져온다
+# import event_stats as es                               # 이벤트 읽기와 집계 함수를 가져온다
+
+# events = es.load_events(os.path.join(ROOT, "data", "events.csv"))  # safety 폴더의 이벤트 기록을 읽는다
+# view = events[["이벤트ID", "시각", "구역", "유형"]].copy()  # 보여 줄 열만 복사한다
+# view = view.sort_values("시각", ascending=False)         # 최근 기록이 위로 오게 정렬한다
+# view["시각"] = view["시각"].dt.strftime("%Y-%m-%d %H:%M")  # 초는 빼고 분까지만 보여 준다
+
+# with gr.Blocks(title="이벤트 현황") as demo:             # 화면 전체를 하나의 블록으로 만든다
+#     gr.Markdown("# 작업장 이벤트 현황")                 # 화면 제목을 보여 준다
+#     with gr.Tab("목록"):                               # 첫 번째 탭에 전체 목록을 둔다
+#         gr.Dataframe(view, interactive=False, max_height=400)  # 목록 표를 수정할 수 없게 보여 준다
+#     with gr.Tab("구역별 건수"):                         # 두 번째 탭에 구역별 집계를 둔다
+#         gr.Dataframe(es.count_by(events, "구역"), interactive=False)  # 구역별 건수 표를 보여 준다
+
+# print("목록", len(view), "줄, 맨 위:", view.iloc[0].tolist())  # 목록 줄 수와 맨 위 행을 확인한다
+# demo.launch()                                          # 브라우저에서 화면을 연다
+
+# import pandas as pd
+# import gradio as gr
+# def check_period(start, end):
+#     a = pd.to_datetime(start, errors="coerce")   # 날짜가 아니면 NaT(빈 날짜)
+#     b = pd.to_datetime(end, errors="coerce")
+#     if pd.isna(a) or pd.isna(b):
+#         return "날짜를 2026-11-02처럼 적어 주세요"
+#     if a > b:
+#         return "시작일이 종료일보다 늦습니다"
+#     return f"{a:%Y-%m-%d} ~ {b:%Y-%m-%d} ({(b - a).days + 1}일)"
+
+#     with gr.Blocks(title="기간 선택") as demo:
+#     with gr.Row():
+#         start = gr.DateTime("2026-11-02", include_time=False, type="string", label="시작일")
+#         end = gr.DateTime("2026-11-13", include_time=False, type="string", label="종료일")
+#     button = gr.Button("확인", variant="primary")
+#     message = gr.Textbox(label="안내")
+#     button.click(check_period, [start, end], message)
+# for a, b in [("2026-11-02", "2026-11-06"), ("2026-11-06", "2026-11-02"), ("2026-13-40", "2026-11-06"), (None, "2026-11-06")]:
+#     print(a, b, "→", check_period(a, b))
+# demo.launch()
