@@ -24,7 +24,6 @@ def run(settings, steps=500, stop_at=None):
             assert state["방수"] == "방수 중"
     return state
 
-
 def names(state):
     return [log["이벤트명"] for log in state["이력"]]
 

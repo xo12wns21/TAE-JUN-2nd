@@ -20,7 +20,7 @@ STAGES = ["초기 상태", "화재 발생", "감지기 작동", "밸브 개방·
 
 # ---------------------------------------------------------------- 설정
 def load_settings():
-    """settings.json을 읽고, 쓸 수 없는 값이 있으면 이유를 알려 준다."""
+    # """settings.json을 읽고, 쓸 수 없는 값이 있으면 이유를 알려 준다."""
     with open(SETTINGS_FILE, encoding="utf-8") as file:
         settings = json.load(file)
 
