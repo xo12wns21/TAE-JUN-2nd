@@ -48,3 +48,4 @@ fig = px.bar(x=labels, y=alert_counts, text=alert_counts, title=f"놓친 수가 
 os.makedirs("out", exist_ok=True)  # 저장 폴더가 없으면 만든다
 fig.write_html("out/p1_stay_limit.html")  # 그래프를 html 파일로 저장한다
 add_section(4, "초안", fig=fig, opinion=reason)  # 문서 4절에 그래프와 판단 한 문장을 초안으로 넣는다
+fig.show()

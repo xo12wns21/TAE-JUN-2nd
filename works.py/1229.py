@@ -5,11 +5,7 @@
 # 관제시스템 5단계 - 1. 카메라 입력, 2. 감지(사람 신뢰도는 최대 1.0), 3. 판정, 4. 알림, 5. 보고
 # 단계표 위험에 대한 원인을 알 수 있음.
 
-# 1. <단계표 만들기> - out 폴더에 stages.html 파일 생성
-# import os
-# import pandas as pd
-# import plotly.graph_objects as go
-
+# 1. <단계표 만들기> - out 폴더에
 # stages =[
 # {"단계": "카메라 입력", "하는 일": "현장 영상을 서버로 보낸다",
 # "담당자": "관제 엔지니어", "확인 항목": "야간 화면에 사람 상자가 나오는가"},
@@ -70,4 +66,5 @@
 # print("경보:", alerts)
 # print("막대 높이:", [int(v) for v in fig.data[0].y])
 # fig.show()
+
 
