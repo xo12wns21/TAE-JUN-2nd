@@ -1,3 +1,5 @@
 {
-    "liveServer.settings.port": 5501
+    "liveServer.settings.port": 5501,
+    "cursorpyright.analysis.extraPaths": ["data"],
+    "python.analysis.extraPaths": ["data"]
 }
